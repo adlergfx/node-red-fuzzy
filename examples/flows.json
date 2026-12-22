@@ -1,0 +1,655 @@
+[
+    {
+        "id": "e69c6e61799ddf3d",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "5081ecfb6df82983",
+        "type": "inject",
+        "z": "e69c6e61799ddf3d",
+        "name": "Temperature",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "40",
+        "payloadType": "num",
+        "x": 130,
+        "y": 680,
+        "wires": [
+            [
+                "46aa7256f6049e3f",
+                "0ac934b563f57d69",
+                "4fd51c95a3c12609"
+            ]
+        ]
+    },
+    {
+        "id": "f42df5267ab87dbb",
+        "type": "inject",
+        "z": "e69c6e61799ddf3d",
+        "name": "Humidity",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "50",
+        "payloadType": "num",
+        "x": 140,
+        "y": 840,
+        "wires": [
+            [
+                "e4e6b068c62ecc34",
+                "b863472a26675322",
+                "82023701562d8ca9"
+            ]
+        ]
+    },
+    {
+        "id": "46aa7256f6049e3f",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Warm",
+        "topic": "warm",
+        "kind": "2",
+        "ling": "",
+        "points": [
+            10,
+            25,
+            40,
+            0
+        ],
+        "x": 330,
+        "y": 680,
+        "wires": [
+            [
+                "3fd484891dc15fcf",
+                "3d97815a9b176de1",
+                "02c2f94e43815897",
+                "e504620d5ee509ae"
+            ]
+        ]
+    },
+    {
+        "id": "0ac934b563f57d69",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Kalt",
+        "topic": "cold",
+        "kind": "1",
+        "ling": "",
+        "points": [
+            0,
+            20,
+            40,
+            0
+        ],
+        "x": 330,
+        "y": 640,
+        "wires": [
+            [
+                "3fd484891dc15fcf",
+                "b3d155bc3e2b016b",
+                "e6ffb890e0c8c080",
+                "f29d72bc6c4c38cf"
+            ]
+        ]
+    },
+    {
+        "id": "4fd51c95a3c12609",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Hot",
+        "topic": "hot",
+        "kind": "0",
+        "ling": "",
+        "points": [
+            35,
+            50,
+            40,
+            0
+        ],
+        "x": 330,
+        "y": 720,
+        "wires": [
+            [
+                "3fd484891dc15fcf",
+                "66f1463e9f89af4f",
+                "cb51990f033da1d4",
+                "bdc4be770edf3655"
+            ]
+        ]
+    },
+    {
+        "id": "3fd484891dc15fcf",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug 8",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "b863472a26675322",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Mittel",
+        "topic": "moderate",
+        "kind": "2",
+        "ling": "",
+        "points": [
+            20,
+            50,
+            80,
+            0
+        ],
+        "x": 330,
+        "y": 840,
+        "wires": [
+            [
+                "cb51990f033da1d4",
+                "02c2f94e43815897",
+                "e6ffb890e0c8c080",
+                "401317601f28fa04"
+            ]
+        ]
+    },
+    {
+        "id": "e4e6b068c62ecc34",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "dry",
+        "topic": "dry",
+        "kind": "1",
+        "ling": "",
+        "points": [
+            0,
+            30,
+            40,
+            0
+        ],
+        "x": 330,
+        "y": 800,
+        "wires": [
+            [
+                "bdc4be770edf3655",
+                "e504620d5ee509ae",
+                "f29d72bc6c4c38cf",
+                "401317601f28fa04"
+            ]
+        ]
+    },
+    {
+        "id": "82023701562d8ca9",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Feucht",
+        "topic": "wet",
+        "kind": "0",
+        "ling": "",
+        "points": [
+            60,
+            100,
+            40,
+            0
+        ],
+        "x": 330,
+        "y": 880,
+        "wires": [
+            [
+                "b3d155bc3e2b016b",
+                "3d97815a9b176de1",
+                "66f1463e9f89af4f",
+                "401317601f28fa04"
+            ]
+        ]
+    },
+    {
+        "id": "69f7a6a98b614dbf",
+        "type": "DeFuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Slow",
+        "topic": "slow",
+        "kind": "easeout",
+        "min": 0,
+        "max": "50",
+        "points": [
+            25,
+            50,
+            0,
+            0
+        ],
+        "x": 1090,
+        "y": 600,
+        "wires": [
+            [
+                "bf0ba08a9e445808",
+                "5d9c03d29d5f5a41"
+            ]
+        ]
+    },
+    {
+        "id": "2eea7b5fd2b1cf13",
+        "type": "DeFuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Fast",
+        "topic": "fast",
+        "kind": "easein",
+        "min": "50",
+        "max": "100",
+        "points": [
+            50,
+            100,
+            0,
+            0
+        ],
+        "x": 1090,
+        "y": 660,
+        "wires": [
+            [
+                "bf0ba08a9e445808",
+                "5d9c03d29d5f5a41"
+            ]
+        ]
+    },
+    {
+        "id": "2a98c1cc3268d264",
+        "type": "DeFuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Mittel",
+        "topic": "middle",
+        "kind": "triangle",
+        "min": 0,
+        "max": "100",
+        "points": [
+            25,
+            50,
+            75,
+            0
+        ],
+        "x": 1090,
+        "y": 740,
+        "wires": [
+            [
+                "bf0ba08a9e445808",
+                "5d9c03d29d5f5a41"
+            ]
+        ]
+    },
+    {
+        "id": "b3d155bc3e2b016b",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "wet && cold",
+        "topic": "wc",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 560,
+        "wires": [
+            [
+                "b3d747e1d9b6c14b",
+                "16a3bf4683cb3ff0"
+            ]
+        ]
+    },
+    {
+        "id": "3d97815a9b176de1",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "wet && warm",
+        "topic": "ww",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 600,
+        "wires": [
+            [
+                "b3d747e1d9b6c14b",
+                "16a3bf4683cb3ff0"
+            ]
+        ]
+    },
+    {
+        "id": "66f1463e9f89af4f",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "wet && hot",
+        "topic": "wh",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 640,
+        "wires": [
+            [
+                "44303f639a2d735f",
+                "16a3bf4683cb3ff0"
+            ]
+        ]
+    },
+    {
+        "id": "e6ffb890e0c8c080",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "mod && cold",
+        "topic": "mc",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 667,
+        "y": 703,
+        "wires": [
+            [
+                "b3d747e1d9b6c14b",
+                "9bd2abf32842fc9a"
+            ]
+        ]
+    },
+    {
+        "id": "02c2f94e43815897",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "mod && warm",
+        "topic": "mw",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 677,
+        "y": 743,
+        "wires": [
+            [
+                "eafec2e691d7ca0e",
+                "9bd2abf32842fc9a"
+            ]
+        ]
+    },
+    {
+        "id": "cb51990f033da1d4",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "mod && hot",
+        "topic": "mh",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 667,
+        "y": 783,
+        "wires": [
+            [
+                "44303f639a2d735f",
+                "9bd2abf32842fc9a"
+            ]
+        ]
+    },
+    {
+        "id": "f29d72bc6c4c38cf",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "dry && cold",
+        "topic": "dc",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 840,
+        "wires": [
+            [
+                "b3d747e1d9b6c14b",
+                "a176fde4b38a5809"
+            ]
+        ]
+    },
+    {
+        "id": "e504620d5ee509ae",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "dry && warm",
+        "topic": "dw",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 880,
+        "wires": [
+            [
+                "eafec2e691d7ca0e",
+                "a176fde4b38a5809"
+            ]
+        ]
+    },
+    {
+        "id": "bdc4be770edf3655",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "dry && hot",
+        "topic": "dh",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 920,
+        "wires": [
+            [
+                "eafec2e691d7ca0e",
+                "a176fde4b38a5809"
+            ]
+        ]
+    },
+    {
+        "id": "bf0ba08a9e445808",
+        "type": "CoM",
+        "z": "e69c6e61799ddf3d",
+        "name": "",
+        "topic": "",
+        "count": "3",
+        "method": "com",
+        "x": 1290,
+        "y": 660,
+        "wires": [
+            [
+                "ab4d91db85e8ed2d"
+            ]
+        ]
+    },
+    {
+        "id": "b3d747e1d9b6c14b",
+        "type": "T-Conorm",
+        "z": "e69c6e61799ddf3d",
+        "name": "forSlow",
+        "topic": "slow",
+        "count": "4",
+        "kind": "Maximum",
+        "x": 920,
+        "y": 600,
+        "wires": [
+            [
+                "69f7a6a98b614dbf",
+                "b4225f6aabc35899"
+            ]
+        ]
+    },
+    {
+        "id": "eafec2e691d7ca0e",
+        "type": "T-Conorm",
+        "z": "e69c6e61799ddf3d",
+        "name": "forMed",
+        "topic": "med",
+        "count": "3",
+        "kind": "Maximum",
+        "x": 920,
+        "y": 740,
+        "wires": [
+            [
+                "2a98c1cc3268d264",
+                "b4225f6aabc35899"
+            ]
+        ]
+    },
+    {
+        "id": "44303f639a2d735f",
+        "type": "T-Conorm",
+        "z": "e69c6e61799ddf3d",
+        "name": "forHigh",
+        "topic": "high",
+        "count": "2",
+        "kind": "Maximum",
+        "x": 920,
+        "y": 660,
+        "wires": [
+            [
+                "2eea7b5fd2b1cf13",
+                "b4225f6aabc35899"
+            ]
+        ]
+    },
+    {
+        "id": "ab4d91db85e8ed2d",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "401317601f28fa04",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug 10",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "a176fde4b38a5809",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug dry",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "16a3bf4683cb3ff0",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug wet",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 870,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "9bd2abf32842fc9a",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug mod",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 970,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "b4225f6aabc35899",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug tconorms",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "5d9c03d29d5f5a41",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug defuz",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1330,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "f5a6578ff83283d4",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@adler/node-red-fuzzy": "1.0.0"
+        }
+    }
+]

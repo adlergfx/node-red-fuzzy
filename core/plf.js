@@ -27,7 +27,16 @@ PLF.prototype = {
 
     cut: function(y)
     {
-        let pnts = [...this.pnts];    // add all my points
+        let pnts = this.pnts.map((v)=>v.copy());    // add all my points
+        const n = pnts.length;
+
+        if (n === 0) return pnts;
+
+        pnts[0].y = Math.min(pnts[0].y, y);
+        pnts[n-1].y = Math.min(pnts[n-1].y, y);
+
+
+
         for (let e of this.getEdges())
         {
             let cp = e.cut(y);
@@ -65,6 +74,35 @@ PLF.prototype = {
         {
             yield new Edge(this.pnts[i], this.pnts[i + 1]);
         }
+    },
+
+    getRange(){
+        if (this.pnts.length === 0) return [];
+        return [this.pnts[0].x, this.pnts[this.pnts.length - 1].x];
+    },
+
+    get first()
+    {
+        if (this.pnts.length === 0) return undefined;
+        return this.pnts[0];
+    },
+
+    get last()
+    {
+        if (this.pnts.length === 0) return undefined;
+        return this.pnts[this.pnts.length - 1];
+    },
+
+
+    get length()
+    {
+      return this.pnts.length;
+    },
+
+    getMaxima: function(threshold = 0.001)
+    {
+        const ymax = this.pnts.map(p=>p.y).reduce((acc,curr)=>Math.max(acc, curr), 0);
+        return this.pnts.filter((v)=>Math.abs(v.y - ymax) <= threshold);
     },
 
     union: function(plf)

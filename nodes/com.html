@@ -4,7 +4,7 @@
 
     RED.nodes.registerType("CoM", {
       category: "Fuzzy",
-      label: ()=>this.name || "CoM",
+      label: function(){return this.name || "CoM"},
       icon: "com.svg",
       color: "#a6bbcf",
       inputs: 1,
@@ -14,7 +14,7 @@
         "topic": {value: ""},
         "count": {
           value: 1,
-          validator: RED.validators.number()
+          validate: RED.validators.number()
         },
         "method": {value: "com"},
       }
@@ -41,7 +41,7 @@
   <div class="form-row">
     <label for="node-input-method">Method</label>
     <select id="node-input-method">
-      <option value="max">Maximum-Membership</option>
+      <!--<option value="max">Maximum-Membership</option>//-->
       <option value="mom">Mean of Maximum</option>
       <option value="fom">Smallest of Maximum</option>
       <option value="lom">Largest of Maximum</option>

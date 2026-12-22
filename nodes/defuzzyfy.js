@@ -21,23 +21,17 @@ DeFuzzyfy.prototype = {
         };
         const py = yset[this.cfg.kind || "easein"];// y values
 
-        return new PLF().add(
-            py.map( (e,i)=>(new Vec(this.cfg.points[i], e)) )
-        );
+        const p = py.map( (e,i)=>(new Vec(this.cfg.points[i], e)) );
+        const plf = new PLF().add(...p);
+
+        const range = plf.getRange();
+        if (range.length === 0) return plf;
+        const min = +this.cfg.min || 0;
+        const max = +this.cfg.max || 0;
+        if (min < range[0]) plf.add(new Vec(min, plf.eval(min)));
+        if (max > range[1]) plf.add(new Vec(max, plf.eval(max)));
+        return plf;
     },
-
-    /*
-    split: function(y,p0, p1)
-    {
-        // if both points are on same side of y no intersection is required
-        if (Math.sign(p0.y - y) === Math.sign(p1.y - y)) return undefined;
-
-        const m = (p1.y - p0.y) / (p1.x - p0.x);
-        const y0 = y - p0.y;
-        const dx = y0 / m;
-
-        return {x: p0.x + dx , y: y}
-    },*/
 
     onMessage: function(msg)
     {

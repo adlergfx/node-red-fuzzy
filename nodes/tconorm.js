@@ -11,7 +11,7 @@ function TCoNorm(config){
 
 TCoNorm.Norms = {
     "Maximum": (arr)=>Math.max(...arr),
-    "Product": (arr)=>arr.reduce((acc, curr) => acc + curr - acc * curr, 1),
+    "Product": (arr)=>arr.reduce((acc, curr) => acc + curr - acc * curr, 0),
     "Luka": (arr)=>arr.reduce((acc, curr) => Math.min(1,acc + curr), 0),
 };
 

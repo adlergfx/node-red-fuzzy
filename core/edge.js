@@ -18,6 +18,10 @@ Edge.prototype = {
         return new Vec(this.p0.x + dx , y);
     },
 
+    get direction() {
+      return Vec.Sub(this.p1, this.p0);
+    },
+
     intersect: function(e) {
 
         const e0 = Vec.Sub(this.p1, this.p0);

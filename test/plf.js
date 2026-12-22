@@ -1,6 +1,6 @@
 const {describe, it, before} = require("node:test");
 const assert = require("node:assert");
-const PLF = require("../core/plf");
+const {PLF} = require("../core/plf");
 
 let fa;
 let fb;
@@ -44,12 +44,17 @@ describe("test iterator", ()=>{
 
 });
 
-describe("test union", ()=>{
+describe("test union", async ()=>{
     before(createData);
 
     it("union", ()=>{
        let ca = fa.cut(0.8);
        let cb = fb.cut(0.2);
        let p = ca.union(cb);
+    });
+
+    it("reduce", ()=>{
+       p = [fa, fb].reduce((a, b) => a.union(b), new PLF());
+       assert.strictEqual(p.length, 4);
     });
 });

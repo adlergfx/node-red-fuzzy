@@ -40,7 +40,7 @@
             },
             oneditprepare: function(){
                 this.points.forEach((v, i) => $("#x"+i).val(v));
-                $("node-input-kind").on("change", onKindChanged);
+                $("#node-input-kind").on("change", onKindChanged);
                 onKindChanged();
             },
             oneditsave: function(){
@@ -50,7 +50,7 @@
             inputs: 1,
             outputs: 1,
             icon: getIcon,
-            label: ()=>this.name||NODE
+            label: function() {return this.name||NODE}
         });
     }());
 </script>

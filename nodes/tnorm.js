@@ -11,7 +11,7 @@ function TNorm(config){
 TNorm.Norms = {
     "Minimum": (arr)=>Math.min(...arr),
     "Product": (arr)=>arr.reduce((acc, curr) => acc * curr, 1),
-    "Luka": (arr)=>arr.reduce((acc, curr)=>Math.max(0,acc+curr-1),0),
+    "Luka": (arr)=>arr.reduce((acc, curr)=>Math.max(0,acc+curr-1),1),
 };
 
 TNorm.prototype = Object.assign(Object.create(NormBase.prototype), {
