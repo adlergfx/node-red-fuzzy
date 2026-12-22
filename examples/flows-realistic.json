@@ -1,0 +1,752 @@
+[
+    {
+        "id": "e69c6e61799ddf3d",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "46aa7256f6049e3f",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Warm",
+        "topic": "warm",
+        "kind": "2",
+        "ling": "",
+        "points": [
+            17,
+            22,
+            27,
+            0
+        ],
+        "x": 330,
+        "y": 680,
+        "wires": [
+            [
+                "3fd484891dc15fcf",
+                "e504620d5ee509ae",
+                "02c2f94e43815897",
+                "3d97815a9b176de1"
+            ]
+        ]
+    },
+    {
+        "id": "0ac934b563f57d69",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Kalt",
+        "topic": "cold",
+        "kind": "1",
+        "ling": "",
+        "points": [
+            15,
+            20,
+            40,
+            0
+        ],
+        "x": 330,
+        "y": 640,
+        "wires": [
+            [
+                "3fd484891dc15fcf",
+                "f29d72bc6c4c38cf",
+                "b3d155bc3e2b016b",
+                "e6ffb890e0c8c080"
+            ]
+        ]
+    },
+    {
+        "id": "4fd51c95a3c12609",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Hot",
+        "topic": "hot",
+        "kind": "0",
+        "ling": "",
+        "points": [
+            24,
+            29,
+            40,
+            0
+        ],
+        "x": 330,
+        "y": 720,
+        "wires": [
+            [
+                "3fd484891dc15fcf",
+                "bdc4be770edf3655",
+                "cb51990f033da1d4",
+                "66f1463e9f89af4f"
+            ]
+        ]
+    },
+    {
+        "id": "3fd484891dc15fcf",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug 8",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "b863472a26675322",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Mittel",
+        "topic": "moderate",
+        "kind": "2",
+        "ling": "",
+        "points": [
+            35,
+            50,
+            65,
+            0
+        ],
+        "x": 330,
+        "y": 840,
+        "wires": [
+            [
+                "401317601f28fa04",
+                "cb51990f033da1d4",
+                "02c2f94e43815897",
+                "e6ffb890e0c8c080"
+            ]
+        ]
+    },
+    {
+        "id": "e4e6b068c62ecc34",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "dry",
+        "topic": "dry",
+        "kind": "1",
+        "ling": "",
+        "points": [
+            30,
+            45,
+            40,
+            0
+        ],
+        "x": 330,
+        "y": 800,
+        "wires": [
+            [
+                "401317601f28fa04",
+                "bdc4be770edf3655",
+                "e504620d5ee509ae",
+                "f29d72bc6c4c38cf"
+            ]
+        ]
+    },
+    {
+        "id": "82023701562d8ca9",
+        "type": "Fuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Feucht",
+        "topic": "wet",
+        "kind": "0",
+        "ling": "",
+        "points": [
+            55,
+            70,
+            40,
+            0
+        ],
+        "x": 330,
+        "y": 880,
+        "wires": [
+            [
+                "401317601f28fa04",
+                "66f1463e9f89af4f",
+                "3d97815a9b176de1",
+                "b3d155bc3e2b016b"
+            ]
+        ]
+    },
+    {
+        "id": "69f7a6a98b614dbf",
+        "type": "DeFuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Slow",
+        "topic": "slow",
+        "kind": "easeout",
+        "min": 0,
+        "max": "100",
+        "points": [
+            15,
+            35,
+            0,
+            0
+        ],
+        "x": 1090,
+        "y": 680,
+        "wires": [
+            [
+                "bf0ba08a9e445808",
+                "5d9c03d29d5f5a41"
+            ]
+        ]
+    },
+    {
+        "id": "2eea7b5fd2b1cf13",
+        "type": "DeFuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Fast",
+        "topic": "fast",
+        "kind": "easein",
+        "min": "0",
+        "max": "100",
+        "points": [
+            65,
+            85,
+            0,
+            0
+        ],
+        "x": 1090,
+        "y": 840,
+        "wires": [
+            [
+                "bf0ba08a9e445808",
+                "5d9c03d29d5f5a41"
+            ]
+        ]
+    },
+    {
+        "id": "2a98c1cc3268d264",
+        "type": "DeFuzzyfy",
+        "z": "e69c6e61799ddf3d",
+        "name": "Mittel",
+        "topic": "middle",
+        "kind": "triangle",
+        "min": 0,
+        "max": "100",
+        "points": [
+            20,
+            50,
+            75,
+            0
+        ],
+        "x": 1090,
+        "y": 740,
+        "wires": [
+            [
+                "bf0ba08a9e445808",
+                "5d9c03d29d5f5a41"
+            ]
+        ]
+    },
+    {
+        "id": "b3d155bc3e2b016b",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "wet && cold",
+        "topic": "wc",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 560,
+        "wires": [
+            [
+                "b3d747e1d9b6c14b"
+            ]
+        ]
+    },
+    {
+        "id": "3d97815a9b176de1",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "wet && warm",
+        "topic": "ww",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 600,
+        "wires": [
+            [
+                "44303f639a2d735f"
+            ]
+        ]
+    },
+    {
+        "id": "66f1463e9f89af4f",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "wet && hot",
+        "topic": "wh",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 640,
+        "wires": [
+            [
+                "44303f639a2d735f"
+            ]
+        ]
+    },
+    {
+        "id": "e6ffb890e0c8c080",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "mod && cold",
+        "topic": "mc",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 667,
+        "y": 703,
+        "wires": [
+            [
+                "b3d747e1d9b6c14b"
+            ]
+        ]
+    },
+    {
+        "id": "02c2f94e43815897",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "mod && warm",
+        "topic": "mw",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 677,
+        "y": 743,
+        "wires": [
+            [
+                "eafec2e691d7ca0e"
+            ]
+        ]
+    },
+    {
+        "id": "cb51990f033da1d4",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "mod && hot",
+        "topic": "mh",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 667,
+        "y": 783,
+        "wires": [
+            [
+                "44303f639a2d735f"
+            ]
+        ]
+    },
+    {
+        "id": "f29d72bc6c4c38cf",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "dry && cold",
+        "topic": "dc",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 840,
+        "wires": [
+            [
+                "b3d747e1d9b6c14b"
+            ]
+        ]
+    },
+    {
+        "id": "e504620d5ee509ae",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "dry && warm",
+        "topic": "dw",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 880,
+        "wires": [
+            [
+                "b3d747e1d9b6c14b"
+            ]
+        ]
+    },
+    {
+        "id": "bdc4be770edf3655",
+        "type": "T-Norm",
+        "z": "e69c6e61799ddf3d",
+        "name": "dry && hot",
+        "topic": "dh",
+        "count": 2,
+        "kind": "Minimum",
+        "x": 670,
+        "y": 920,
+        "wires": [
+            [
+                "eafec2e691d7ca0e"
+            ]
+        ]
+    },
+    {
+        "id": "bf0ba08a9e445808",
+        "type": "CoM",
+        "z": "e69c6e61799ddf3d",
+        "name": "",
+        "topic": "com",
+        "count": "3",
+        "method": "com",
+        "x": 1290,
+        "y": 740,
+        "wires": [
+            [
+                "ab4d91db85e8ed2d",
+                "f6af5eefb3fb838b"
+            ]
+        ]
+    },
+    {
+        "id": "b3d747e1d9b6c14b",
+        "type": "T-Conorm",
+        "z": "e69c6e61799ddf3d",
+        "name": "forSlow",
+        "topic": "slow",
+        "count": "4",
+        "kind": "Maximum",
+        "x": 920,
+        "y": 680,
+        "wires": [
+            [
+                "69f7a6a98b614dbf",
+                "b4225f6aabc35899"
+            ]
+        ]
+    },
+    {
+        "id": "eafec2e691d7ca0e",
+        "type": "T-Conorm",
+        "z": "e69c6e61799ddf3d",
+        "name": "forMed",
+        "topic": "med",
+        "count": "2",
+        "kind": "Maximum",
+        "x": 920,
+        "y": 740,
+        "wires": [
+            [
+                "2a98c1cc3268d264",
+                "b4225f6aabc35899"
+            ]
+        ]
+    },
+    {
+        "id": "44303f639a2d735f",
+        "type": "T-Conorm",
+        "z": "e69c6e61799ddf3d",
+        "name": "forHigh",
+        "topic": "high",
+        "count": "3",
+        "kind": "Maximum",
+        "x": 920,
+        "y": 840,
+        "wires": [
+            [
+                "2eea7b5fd2b1cf13",
+                "b4225f6aabc35899"
+            ]
+        ]
+    },
+    {
+        "id": "ab4d91db85e8ed2d",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1460,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "401317601f28fa04",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug 10",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "b4225f6aabc35899",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug tconorms",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1160,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "5d9c03d29d5f5a41",
+        "type": "debug",
+        "z": "e69c6e61799ddf3d",
+        "name": "debug defuz",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1330,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "79820d87e9c9e59a",
+        "type": "ui-slider",
+        "z": "e69c6e61799ddf3d",
+        "group": "efc9b36c70e04f8e",
+        "name": "Temperature",
+        "label": "Temperature",
+        "tooltip": "",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 0,
+        "max": "50",
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 130,
+        "y": 680,
+        "wires": [
+            [
+                "0ac934b563f57d69",
+                "46aa7256f6049e3f",
+                "4fd51c95a3c12609"
+            ]
+        ]
+    },
+    {
+        "id": "676affcf7349542e",
+        "type": "ui-slider",
+        "z": "e69c6e61799ddf3d",
+        "group": "efc9b36c70e04f8e",
+        "name": "Humidity",
+        "label": "Humidity (%)",
+        "tooltip": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 0,
+        "max": "100",
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 120,
+        "y": 840,
+        "wires": [
+            [
+                "e4e6b068c62ecc34",
+                "b863472a26675322",
+                "82023701562d8ca9"
+            ]
+        ]
+    },
+    {
+        "id": "f6af5eefb3fb838b",
+        "type": "ui-gauge",
+        "z": "e69c6e61799ddf3d",
+        "name": "",
+        "group": "efc9b36c70e04f8e",
+        "order": 1,
+        "value": "payload.x",
+        "valueType": "msg",
+        "width": "6",
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Ventilator Speed",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "40",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "80",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1480,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "efc9b36c70e04f8e",
+        "type": "ui-group",
+        "name": "Mamdani",
+        "page": "5fd5e202ecd9690d",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "5fd5e202ecd9690d",
+        "type": "ui-page",
+        "name": "Fuzzy",
+        "ui": "8b25396788a55a1f",
+        "path": "/page7",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "28d3b4f19cb83d7a",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "8b25396788a55a1f",
+        "type": "ui-base",
+        "name": "Mein Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "28d3b4f19cb83d7a",
+        "type": "ui-theme",
+        "name": "Standardthema",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "246e234564881ea0",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@adler/node-red-fuzzy": "1.0.0",
+            "@flowfuse/node-red-dashboard": "1.30.2"
+        }
+    }
+]
