@@ -1,0 +1,83 @@
+<script type="text/javascript">
+
+
+    (function(){
+
+        function onKindChanged()
+        {
+            const nenabled = {
+                "easein": 2, "easeout": 2, "triangle": 3, "trapez": 4
+            };
+            const kind = $("#node-input-kind").val();
+            const n = nenabled[kind];
+            [0,1,2,3].forEach((i)=>$("#x"+i).prop("disabled", i >= n));
+        }
+
+        function getIcon()
+        {
+            return (this.kind || "easein") + ".svg";
+        }
+
+        RED.nodes.registerType("DeFuzzyfy", {
+            category: "Fuzzy",
+            label: ()=>this.name || "Defuzzyfy",
+            icon: getIcon,
+            color: '#a6bbcf',
+            inputs: 1,
+            outputs: 1,
+            defaults: {
+                name: {value: ""},
+                topic: {value:""},
+                kind: {value: "easein"},
+                points: {
+                    value: [0,0,0,0],
+                    validate: function(v) {return Array.isArray(v) && (v.length === 4) && v.every(Number.isFinite)}
+                }
+            },
+            oneditprepare: function(){
+                this.points.forEach((v, i) => $("#x"+i).val(v));
+                $("#node-input-kind").on("change", onKindChanged);
+                onKindChanged();
+            },
+            oneditsave: function(){
+                this.points = [0,1,2,3].map((v)=>+($("#x"+v).val()));
+            },
+        })
+    })();
+
+</script>
+
+<script type="text/html" data-template-name="DeFuzzyfy">
+
+    <div class="form-row">
+        <label for="node-input-name">Name:</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-topic"><i class="fa fa-tag"></i> Topic</label>
+        <input type="text" id="node-input-topic" placeholder="Topic">
+    </div>
+    <div class="form-row">
+        <label for="node-input-kind">Type</label>
+        <select id="node-input-kind">
+            <option value="easein">Ease In</option>
+            <option value="easeout">Ease Out</option>
+            <option value="triangle">Triangle</option>
+            <option value="trapez">Trapez</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="x0">x</label>
+        <input type="number" step="any" id="x0" style="width: 20%">
+        <input type="number" step="any" id="x1" style="width: 20%">
+        <input type="number" step="any" id="x2" style="width: 20%">
+        <input type="number" step="any" id="x3" style="width: 20%">
+    </div>
+
+</script>
+
+<script type="text/html" data-help-name="DeFuzzyfy">
+
+    <p>defuzzy</p>
+
+</script>

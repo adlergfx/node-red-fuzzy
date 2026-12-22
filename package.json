@@ -1,0 +1,18 @@
+{
+  "name": "@adler/node-red-fuzzy",
+  "version": "1.0.0",
+  "description": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": { },
+  "node-red": {
+    "nodes": {
+      "Fuzzyset": "nodes/fuzzyfy.js",
+      "Defuzzyfy": "nodes/defuzzyfy.js",
+      "T-Norm": "nodes/tnorm.js",
+      "T-Conorm": "nodes/tconorm.js",
+      "Fuzzy-Not": "nodes/fuzzy-not.js",
+      "CenterOfMass": "nodes/com.js"
+    }
+  }
+}

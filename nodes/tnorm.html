@@ -1,0 +1,66 @@
+<script type="text/javascript">
+
+
+    // Isolate the code in a function to avoid global variable leaks
+    (function () {
+        'use strict'
+
+
+        function setNorms()
+        {
+            const sel = $("#node-input-kind");
+            const kinds = RED.settings.tNormKinds;
+            kinds.forEach((key) => {
+                const o = $("<option>").attr("value", key).text(key);
+                o.appendTo(sel);
+            });
+
+            sel.val( kinds.includes(this.kind)?this.kind:kinds[0]);
+        }
+
+        RED.nodes.registerType("T-Norm",{
+            category: 'Fuzzy',
+            color: '#a6bbcf',
+            defaults: {
+                name: {value:""},
+                topic: {value:""},
+                count: {
+                    value:2,
+                    validator: RED.validators.number()
+                },
+                kind: {value: "Minimum"}
+            },
+            oneditprepare: setNorms,
+            inputs: 1,
+            outputs: 1,
+            icon: "tnorm.svg",
+            label: function() {
+                return this.name||"T-Norm";
+            }
+        });
+    }());
+</script>
+
+<script type="text/html" data-template-name="T-Norm">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-topic"><i class="fa fa-tag"></i> Topic</label>
+        <input type="text" id="node-input-topic" placeholder="Topic">
+    </div>
+    <div class="form-row">
+        <label for="node-input-kind">Type</label>
+        <select id="node-input-kind">
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-count"><i class="fa fa-tag"></i> Inputs</label>
+        <input type="number" min="1" id="node-input-count" placeholder="Inputs">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="T-Norm">
+    <p>Create a TNorm</p>
+</script>

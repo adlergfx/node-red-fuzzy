@@ -1,0 +1,91 @@
+<script type="text/javascript">
+
+
+    // Isolate the code in a function to avoid global variable leaks
+    (function () {
+        'use strict'
+
+        const NODE = "Fuzzyfy";
+
+        function onKindChanged()
+        {
+            const nenabled = [2,2,3,4];
+            const xn = [0,1,2,3];
+
+            const kind = +$("#node-input-kind").val();
+            const n = nenabled[kind];
+
+            xn.forEach((i)=>$("#x"+i).prop("disabled", i >= n));
+        }
+
+        function getIcon()
+        {
+            const icons = ["easein.svg", "easeout.svg", "triangle.svg", "trapez.svg"];
+            const kind = this.kind ?? 0;
+            return icons[kind];
+        }
+
+        RED.nodes.registerType(NODE,{
+            category: 'Fuzzy',
+            color: '#a6bbcf',
+            defaults: {
+                name: {value:""},
+                topic: {value:""},
+                kind: {value: 1},
+                ling: {value:""},
+                points: {
+                    value: [0,0,0,0],
+                    validate: function(v) {return Array.isArray(v) && (v.length === 4) && v.every(Number.isFinite)}
+                }
+            },
+            oneditprepare: function(){
+                this.points.forEach((v, i) => $("#x"+i).val(v));
+                $("node-input-kind").on("change", onKindChanged);
+                onKindChanged();
+            },
+            oneditsave: function(){
+                const idx = [0,1,2,3];
+                this.points = idx.map((v)=>+($("#x"+v).val()));
+            },
+            inputs: 1,
+            outputs: 1,
+            icon: getIcon,
+            label: ()=>this.name||NODE
+        });
+    }());
+</script>
+
+<script type="text/html" data-template-name="Fuzzyfy">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-topic"><i class="fa fa-tag"></i> Topic</label>
+        <input type="text" id="node-input-topic" placeholder="Topic">
+    </div>
+    <div class="form-row">
+      <label for="node-input-ling">Linguistisch</label>
+      <input type="text" id="node-input-ling" placeholder="Es ist ...">
+    </div>
+    <div class="form-row">
+      <label for="node-input-kind">Type</label>
+      <select id="node-input-kind">
+        <option value=0>Ease In</option>
+        <option value=1>Ease Out</option>
+        <option value=2>Triangle</option>
+        <option value=3>Trapez</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="x0">x</label>
+      <input type="number" step="any" id="x0" style="width: 20%">
+      <input type="number" step="any" id="x1" style="width: 20%">
+      <input type="number" step="any" id="x2" style="width: 20%">
+      <input type="number" step="any" id="x3" style="width: 20%">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="Fuzzyfy">
+    <p>Create a fuzzyset</p>
+</script>
