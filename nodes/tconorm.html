@@ -62,5 +62,40 @@
 </script>
 
 <script type="text/html" data-help-name="T-Conorm">
-    <p>Create a TCoNorm</p>
+    <p>T-CoNorm analog to logical Or</p>
+
+    <h3>Purpose</h3>
+    <p>In Fuzzy there are different Variants of an "or". These implementations differ in
+        the way if multiple inputs weaken the linguistic meaning or supporting it.
+    </p>
+    <div style="width: 66%; max-width: 1024px">
+        <a href="resources/@adler/node-red-fuzzy/basefunc.svg"
+           target="_blank"><img src="resources/@adler/node-red-fuzzy/basefunc.svg"
+                                style="width: 50%"></a><a href="resources/@adler/node-red-fuzzy/tconorm.svg"
+                                                          target="_blank"><img src="resources/@adler/node-red-fuzzy/tconorm.svg" style="width: 50%"></a>
+        <p style="text-align: center; color: gray; font-size: x-small">Click to enlarge</p>
+    </div>
+
+    <h3>Config</h3>
+    <dl>
+        <dt>Type</dt>
+        <dd>variant of the "or" like max, prod, or luka (see images)</dd>
+    </dl>
+    <dl>
+        <dt>Inputs</dt>
+        <dd>An "or" combines multiple inputs, but node-red does allow only 1. With Inputs, the
+            node caches n-Inputs, which are differentiated by their topic. The last n-different
+            inputs are then used to compute the result. This means that the node will not produce
+            any output if not <b>n Inputs with <u>different topic</u></b> are processed.</dd>
+    </dl>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt class="property-type">payload</dt><span>number</span>
+        <dd>Numerical value of an input</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt class="property-type">payload</dt><span>number</span>
+        <dd>Fuzzy and Result</dd>
+    </dl>
 </script>

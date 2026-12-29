@@ -1,7 +1,7 @@
 const {describe, it} = require("node:test");
 const assert = require("node:assert");
-const Edge = require("../core/edge");
-const Vec = require("../core/vec");
+const Edge = require("../dist/core/edge");
+const Vec = require("../dist/core/vec");
 
 describe("edge", function() {
 

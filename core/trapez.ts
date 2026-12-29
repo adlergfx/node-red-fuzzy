@@ -1,12 +1,11 @@
-const FuzzySet = require('./fuzzyset');
+import FuzzySet = require("./fuzzyset");
 
-function Trapez(x, y, z, w) {
-    FuzzySet.call(this);
-    this.controlPoints.push(x,y,z,w);
-}
+class Trapez extends FuzzySet {
 
-Trapez.prototype = Object.assign(Object.create(FuzzySet.prototype), {
-
+    public constructor(x: number, y: number, z: number, w: number) {
+        super();
+        this.controlPoints.push(x, y, z, w);
+    }
 
     /*
      *           1---------2
@@ -14,7 +13,8 @@ Trapez.prototype = Object.assign(Object.create(FuzzySet.prototype), {
      *         /             \
      * -------0               3----------
      */
-    fuzzyfy: function(x){
+    public fuzzyfy(x: number): number
+    {
         const cp = this.controlPoints;
 
         if (x >= cp[1] && x <= cp[2]) return 1;
@@ -28,6 +28,6 @@ Trapez.prototype = Object.assign(Object.create(FuzzySet.prototype), {
         return 0.0;
     }
 
-});
+}
 
-module.exports = Trapez;
+export = Trapez;

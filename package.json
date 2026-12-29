@@ -4,19 +4,35 @@
   "description": "",
   "type": "commonjs",
   "main": "index.js",
-  "scripts": {},
+  "files": [
+    "dist",
+    "examples",
+    "resources"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('./scripts.js').clean()\"",
+    "assets": "node -e \"require('./scripts.js').copyAssets()\"",
+    "build": "npm run clean && tsc && npm run assets",
+    "watch": "tsc --watch",
+    "prepare": "npm run build",
+    "pretest": "npm run build",
+    "test": "node --test \"test/*.js\""
+  },
   "node-red": {
     "nodes": {
-      "Fuzzyset": "nodes/fuzzyfy.js",
-      "Defuzzyfy": "nodes/defuzzyfy.js",
-      "T-Norm": "nodes/tnorm.js",
-      "T-Conorm": "nodes/tconorm.js",
-      "Fuzzy-Not": "nodes/fuzzy-not.js",
-      "CenterOfMass": "nodes/com.js"
+      "Fuzzyset": "dist/nodes/fuzzyfy.js",
+      "Defuzzyfy": "dist/nodes/defuzzyfy.js",
+      "T-Norm": "dist/nodes/tnorm.js",
+      "T-Conorm": "dist/nodes/tconorm.js",
+      "Fuzzy-Not": "dist/nodes/fuzzy-not.js",
+      "CenterOfMass": "dist/nodes/com.js"
     }
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/node-red": "^1.3.5",
     "node-red": "^5.0.12",
-    "node-red-node-test-helper": "^0.3.6"
+    "node-red-node-test-helper": "^0.3.6",
+    "typescript": "^7.1.2"
   }
 }

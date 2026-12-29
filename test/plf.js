@@ -1,6 +1,6 @@
 const {describe, it, before} = require("node:test");
 const assert = require("node:assert");
-const {PLF} = require("../core/plf");
+const {PLF} = require("../dist/core/plf");
 
 let fa;
 let fb;

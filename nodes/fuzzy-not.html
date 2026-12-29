@@ -27,6 +27,19 @@
 
 <script type="text/html" data-help-name="Not">
 
-    <p>Just not</p>
+    <p>Realizes a simple Fuzzy Not</p>
+
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt class="property-type">payload</dt> <span>number [0,1]</span>
+        <dd>value to invert that usually represents a linguistic meaning, where values close
+        to 1 are true alike</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt class="property-type">payload</dt> <span>1-input</span>
+        <dd>This node is intended to be used in fuzzy logic. Therefor it is assumed, that
+            the input is [0,1]. The result will be 1-input and is not clipped.</dd>
+    </dl>
 
 </script>

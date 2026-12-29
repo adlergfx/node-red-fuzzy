@@ -91,6 +91,60 @@
 
 <script type="text/html" data-help-name="DeFuzzyfy">
 
-    <p>defuzzy</p>
+    <p>Defuzzyfication</p>
+
+    <h3>Purpose</h3>
+    <p>Defuzzyfication expects a value between 0,1 and will return the clipped shape
+    of the overall resulting fuzzy set. This set should be used in a com-Node to compute
+    the final defuzzified value from the set.</p>
+
+    <div style="text-align: center">
+        <img src="resources/@adler/node-red-fuzzy/settypes.svg" style="width: 66%; max-width: 512px">
+    </div>
+
+    <h3>Configuration</h3>
+    <dl>
+        <dt>Type</dt>
+        <dd>Similar to Fuzzyfy can be ease in, out, triangle or trapez to describe the
+        distribution of output values</dd>
+    </dl>
+    <dl>
+        <dt>Range</dt>
+        <dd>For defuzzification the Integral / Area of shape or the midpoint of
+        intervals are computed. This implies, that the output shape can not be infinite.
+        Similar to mathematical integration range is seen as limit. <br/>
+        If the range is specified by <code>Rmin</code> and <code>Rmax</code>, the
+        shape will be from <code>min(Rmin, x_i)</code> to <code>max(Rmax, x_i)</code>
+        so range can only extend, not limit the x-Value defined shape
+        </dd>
+    </dl>
+    <dl>
+        <dt>x-Values</dt>
+        <dd>x-Values describing the shape. y-Values are shape specific.</dd>
+    </dl>
+
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt class="property-type">payload</dt> <span>number [0,1]</span>
+        <dd>Fuzzy Value to intersect the defined shape</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt class="property-type">payload</dt> <span><code>
+        [{x: number, y: number}]
+    </code></span>
+        <dd>
+            The described shape will be intersected by a horizontal line at height of the input value.
+            Additional points are inserted at range limits, if range is larger than the x-limits. Additional
+            points are inserted where the horizontal line intersects the shape.
+
+            <div style="text-align: center">
+                <img src="resources/@adler/node-red-fuzzy/defuzzy01.svg"
+                     style="width: 50%; max-width: 512px"><img src="resources/@adler/node-red-fuzzy/defuzzy02.svg"
+                     style="width: 50%; max-width: 512px">
+            </div>
+
+        </dd>
+    </dl>
 
 </script>

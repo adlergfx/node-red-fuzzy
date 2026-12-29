@@ -35,7 +35,7 @@
     <input type="text" id="node-input-topic" placeholder="Topic">
   </div>
   <div class="form-row">
-    <label for="node-input-count">Anzahl:</label>
+    <label for="node-input-count">Inputs:</label>
     <input type="number" id="node-input-count" min="1" step="1">
   </div>
   <div class="form-row">
@@ -52,14 +52,57 @@
 </script>
 
 <script type="text/html" data-help-name="CoM">
-  <p>Center of Mass</p>
+  <p>Compute value from multiple fuzzy sets</p>
 
-  <h3>Methods</h3>
-  <ul>
-    <li>Maximum Membership: Beliebiger Wert aus dem Bereich maximaler Zugehörigkeit </li>
-    <li>Mean of Maximum: Mittelwert aller Werte maximaler Zugehörigkeit</li>
-    <li>Smallest of Maximum: kleinster x-Wert der Werte maximaler Zugehörigkeit</li>
-    <li>Largest of Maximum: größter x-Wert der Werte maximaler Zugehörigkeit</li>
-    <li>Schwerpunkt: x-Wert des Masseschwerpunktes der Gesamtfläche</li>
-  </ul>
+  <h3>Purpose</h3>
+  <p>The Input has to be one or more shapes described by point sets (see defuzzyfy).
+  This node computes a final value from multiple input shapes</p>
+
+  <div style="text-align: center">
+    <img src="resources/@adler/node-red-fuzzy/com.svg" style="width: 66%; max-width: 512px">
+  </div>
+
+  <h3>Configuration</h3>
+  <dl>
+    <dt>Inputs</dt>
+    <dd>
+      The node can have multiple Inputs, which are differentiated by their topic.
+      The node caches internally the last n-Inputs. As soon as n different inputs
+      are available, the node computes the final value i one input changes value.
+    </dd>
+  </dl>
+
+  <dl>
+    <dt>Method</dt>
+    <dd>
+      <ul>
+        <li>Mean of Maximum: Average of highest y-Maxima.</li>
+        <li>Smallest of Maximum: min x-Value of y-Maxima</li>
+        <li>Largest of Maximum: max x-Value of y-Maxima</li>
+        <li>CoM: Center of Mass of the shape</li>
+      </ul>
+    </dd>
+  </dl>
+
+  <h3>Input</h3>
+  <dl class="message-properties">
+    <dt class="property-type">topic</dt><span>string</span>
+    <dd>Inputs with same topic are considered as update of the previous value</dd>
+  </dl>
+  <dl class="message-properties">
+    <dt class="property-type">payload</dt><span>[{x: number, y: number}]</span>
+    <dd>A set of Points, with x-ordered and y-values between 0 and less or equal 1. </dd>
+  </dl>
+
+  <h3>Output</h3>
+  <dl class="message-properties">
+    <dt class="property-type">payload</dt><span>{x: number, y: number}</span>
+    <dd>
+      x- and y-Value of the aggregation. x-Value is what is necessary for control. y-Values are
+      necessary for confidence. If y is very low, the center of mass and mean of maximum will
+      approach 0.5 while smallest and largest of maximum will be 0 and 1, because the
+      fuzzy-set is intersected at its base.
+    </dd>
+  </dl>
+
 </script>

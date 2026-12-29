@@ -1,6 +1,6 @@
 const {describe, it, before, after, afterEach} = require("node:test");
 const helper = require("node-red-node-test-helper");
-const com = require("../nodes/com");
+const com = require("../dist/nodes/com");
 
 
 describe("com", ()=>{

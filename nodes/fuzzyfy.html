@@ -65,7 +65,7 @@
         <input type="text" id="node-input-topic" placeholder="Topic">
     </div>
     <div class="form-row">
-      <label for="node-input-ling">Linguistisch</label>
+      <label for="node-input-ling">Linguistic</label>
       <input type="text" id="node-input-ling" placeholder="Es ist ...">
     </div>
     <div class="form-row">
@@ -87,5 +87,32 @@
 </script>
 
 <script type="text/html" data-help-name="Fuzzyfy">
-    <p>Create a fuzzyset</p>
+    <p>Fuzzyfy represents a Fuzzy-Membership Method</p>
+
+    <h3>Purpose</h3>
+    <p>In Fuzzy a value is translated to a Fuzzy-Membership value in [0,1]. The Fuzzy
+    value represents how valid the linguistic meaning is represented. If 1, the linguistic
+    expression is fulfilled. Fuzzy Functions are typically simple.</p>
+    <div style="text-align: center">
+        <img src="resources/@adler/node-red-fuzzy/settypes.svg" style="width: 66%; max-width: 512px">
+    </div>
+    <h3>Configuration</h3>
+    <dl>
+        <dt>Linguistic</dt>
+        <dd>Meaning of the Fuzzy Function for Documentation</dd>
+        <dt>Type</dt>
+        <dd>Type of the Fuzzy Function (see. Fig.)</dd>
+        <dt>X[0-1]</dt>
+        <dd>x-Values to describe the Fuzzy Function. y-Values are given by Type</dd>
+    </dl>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload</dt> <span class="property-type">number</span>
+        <dd>Value to translate against the fuzzy function.</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt>payload</dt> <span class="property-type">number</span>
+        <dd>Fuzzy Value in [0,1]</dd>
+    </dl>
 </script>

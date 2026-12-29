@@ -1,5 +1,5 @@
 const helper = require("node-red-node-test-helper");
-const defuzzyfy = require("../nodes/defuzzyfy");
+const defuzzyfy = require("../dist/nodes/defuzzyfy");
 const {describe, it, beforeEach, afterEach} = require("node:test");
 
 helper.init(require.resolve('node-red'));
