@@ -1,4 +1,5 @@
 import FuzzySet = require("./fuzzyset");
+import Vec from "./vec";
 
 class Triangle extends FuzzySet {
 
@@ -18,6 +19,20 @@ class Triangle extends FuzzySet {
             return 1.0 - (x - cp[1]) / (cp[2] - cp[1]);
 
         return 0.0;
+    }
+
+    public polygon(min: number = Number.MAX_VALUE , max: number = -Number.MAX_VALUE): Vec[] {
+        const cp = this.controlPoints;
+        const res = [
+            new Vec(cp[0], 0),
+            new Vec(cp[1], 1),
+            new Vec(cp[2], 0)
+        ];
+
+        if (min < cp[0]) res.unshift( new Vec(min, 0) );
+        if (max > cp[2]) res.push(new Vec(max, 0));
+
+        return res;
     }
 
 }

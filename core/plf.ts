@@ -1,5 +1,6 @@
-import Vec = require("./vec");
-import Edge = require("./edge");
+import Vec from "./vec";
+import Edge from "./edge";
+
 
 /** Piecewise linear function */
 class PLF {
@@ -101,6 +102,69 @@ class PLF {
         return this.pnts.filter((v) => Math.abs(v.y - ymax) <= threshold);
     }
 
+    private static triCom(...p: Vec[]): PLF.CoM
+    {
+       const e1 = Vec.Sub(p[1], p[0]);
+       const e2 = Vec.Sub(p[2], p[0]);
+
+       const c = Vec.Mul(p.reduce((acc, v)=>Vec.Add(v,acc), new Vec), 1.0 / 3.0);
+       const a = 0.5 * Math.abs(e1.x * e2.y - e2.x * e1.y);
+
+       return {area: a, center: c};
+    }
+
+    public getCenterOfMass(): Vec
+    {
+        const eps = 0.0001;
+        const parts: PLF.CoM[] = [];
+        let totalArea = 0;
+
+        for (const e of this.getEdges())
+        {
+            const b = e.p0;
+            const c       = e.p1;
+            const a = new Vec(b.x, 0);
+            const d = new Vec(c.x, 0);
+
+            let com = PLF.triCom(a,d,c);
+            totalArea += com.area;
+            if (com.area > eps) parts.push(com);
+
+            com = PLF.triCom(a,c,b);
+            totalArea += com.area;
+            if (com.area > eps) parts.push(com);
+        }
+
+        if (totalArea < eps) return new Vec();
+
+        return parts.reduce((acc, v) =>Vec.Add(acc, Vec.Mul(v.center, v.area / totalArea)),new Vec());
+
+
+
+
+
+        /*
+
+        let totalArea = 0;
+        for (const e of this.getEdges())
+        {
+            const d = e.direction;
+            const yMin = Math.min(e.p0.y, e.p1.y);
+            const yMax = Math.max(e.p0.y, e.p1.y);
+            const dy = Math.abs(d.y);
+            const dx = Math.abs(d.x);
+            const area = dx * yMin + (dx * dy) * 0.5;   // Trapezfläche
+            parts.push({a: dx * yMin, c: new Vec(0.5 * (e.p1.x + e.p0.x), 0.5 * yMin) });
+            parts.push({a: dx * (yMax-yMin), c: new Vec((e.p1.x + e.p0.x), 0.5 * (e.p1.y + e.p0.y)) });
+            totalArea += area;
+        }
+
+        if (totalArea < eps) return new Vec();
+
+        return parts.reduce((acc, v) =>Vec.Add(acc, Vec.Mul(v.c, v.a / totalArea)),new Vec());
+        */
+    }
+
     public union(plf: PLF): PLF
     {
         const eps = 0.0001;
@@ -136,7 +200,13 @@ class PLF {
 
         return res;
     }
+}
 
+namespace PLF {
+    export interface CoM {
+        area: number;
+        center: Vec;
+    }
 }
 
 export { PLF, Edge, Vec };

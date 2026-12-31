@@ -48,30 +48,6 @@ class CoM {
         return new Vec(xval[xval.length - 1], y);
     }
 
-    private getCenterOfMass(plf: PLF): Vec
-    {
-        const center: Vec[] = [];
-        const eps = 0.0001;
-        let totalArea = 0;
-        for (const e of plf.getEdges())
-        {
-            const d = e.direction;
-            const yMin = Math.min(e.p0.y, e.p1.y);
-            const dy = Math.abs(d.y);
-            const dx = Math.abs(d.x);
-            const area = dx * yMin + (dx * dy) * 0.5;   // Trapezfläche
-            center.push(
-                new Vec(area * 0.5 * (e.p1.x + e.p0.x),
-                        area * 0.5 * (e.p1.y + e.p0.y))
-            );    // 0.5 to take the mid. y is only relevant for area
-            totalArea += area;
-        }
-
-        if (totalArea < eps) return new Vec();
-
-        return Vec.Mul(center.reduce((acc, curr) => Vec.Add(acc, curr), new Vec()), 1.0 / totalArea);
-    }
-
     public onMessage(msg: NodeMessage): void
     {
         if (!this.isValid(msg.payload)) return;
@@ -97,14 +73,19 @@ class CoM {
 
         if (this.cfg.topic) msg.topic = this.cfg.topic;
 
+
+        let v: Vec | undefined = undefined;
         switch (this.cfg.method)
         {
             case "max":
             case "mom":
             case "fom":
-            case "lom": msg.payload = this.fromMaximum(plf); break;
-            case "com": msg.payload = this.getCenterOfMass(plf); break;
+            case "lom": v = this.fromMaximum(plf); break;
+            case "com": v = plf.getCenterOfMass(); break;
         }
+
+        if (v === undefined) return;
+        msg.payload = {x: v.x, y: v.y};
         this.send(msg);
     }
 

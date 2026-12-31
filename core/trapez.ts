@@ -1,4 +1,5 @@
 import FuzzySet = require("./fuzzyset");
+import Vec from "./vec";
 
 class Trapez extends FuzzySet {
 
@@ -28,6 +29,20 @@ class Trapez extends FuzzySet {
         return 0.0;
     }
 
+    public polygon(min: number = Number.MAX_VALUE , max: number = -Number.MAX_VALUE): Vec[] {
+        const cp = this.controlPoints;
+        const res = [
+            new Vec(cp[0], 0),
+            new Vec(cp[1], 1),
+            new Vec(cp[2], 1),
+            new Vec(cp[3], 0)
+        ];
+
+        if (min < cp[0]) res.unshift(new Vec(min, 0));
+        if (max > cp[3]) res.push(new Vec(max, 0));
+
+        return res;
+    }
 }
 
 export = Trapez;

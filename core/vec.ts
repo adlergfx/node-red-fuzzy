@@ -3,6 +3,9 @@ class Vec {
     public x: number;
     public y: number;
 
+    public static readonly zero: Vec = new Vec(0,0);
+    public static readonly one: Vec = new Vec(1,1);
+
     public constructor(x: number = 0, y: number = 0) {
         this.x = x;
         this.y = y;
@@ -36,6 +39,12 @@ class Vec {
     public copy(): Vec
     {
         return new Vec(this.x, this.y);
+    }
+
+    public equals(v: Vec): boolean
+    {
+        const eps = 0.0001;
+        return Math.abs(this.x - v.x) < eps && Math.abs(this.y - v.y) < eps;
     }
 
 }
